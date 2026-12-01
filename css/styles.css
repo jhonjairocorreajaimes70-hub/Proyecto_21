@@ -1,0 +1,72 @@
+* {
+     box-sizing: border-box;
+     }
+[v-cloak] {
+     display: none; 
+    }
+body {
+     margin: 0; 
+     min-height: 100vh; 
+     display: grid; 
+     place-items: center; 
+     padding: 16px; font-family: system-ui, sans-serif; 
+     background: #0a0a0a; color: #1f2937; 
+    }
+main { width: min(480px, 100%); 
+    padding: 24px; 
+    text-align: center; background: #fff; 
+    border-radius: 12px; 
+    border: 1px solid #d1d5db;
+     }
+.tipo { 
+    font-size: 1.3rem; 
+    font-weight: 600; 
+    margin: 0; 
+}
+.reloj { 
+    font-size: clamp(3.5rem, 20vw, 6rem); 
+    font-variant-numeric: tabular-nums; 
+    margin: 8px 0; 
+}
+.botones { 
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 8px; 
+    justify-content: center; 
+}
+button, input { 
+    font: inherit; 
+    padding: 10px 14px; 
+    border-radius: 8px; 
+    border: 1px solid #6b7280;
+}
+button { 
+    background: #fff; 
+    color: #1f2937; 
+    cursor: pointer; 
+}
+button.principal { 
+    background: #000cf4; 
+    border-color: #050505; 
+    color: #fff; 
+    min-width: 130px; 
+}
+:focus-visible { 
+    outline: 3px solid #2563eb; 
+    outline-offset: 2px; 
+}
+fieldset { 
+    display: grid; 
+    gap: 10px; text-align: left;
+     border: 1px solid #d1d5db;
+      border-radius: 8px; 
+}
+label { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    gap: 8px;
+ }
+input { 
+    width: 100px; 
+}
