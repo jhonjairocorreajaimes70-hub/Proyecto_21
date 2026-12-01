@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Temporizador Pomodoro</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <noscript>Esta aplicación necesita JavaScript.</noscript>
+  <p id="sin-vue" hidden>No se pudo cargar Vue. Revisa tu conexión a internet.</p>
+
+  <main id="app" v-cloak>
+    <h1>Pomodoro</h1>
+    <p class="tipo" aria-live="polite">{{ nombreSesion }}</p>
+    <p class="reloj" role="timer" aria-label="Tiempo restante">{{ reloj }}</p>
+
+    <div class="botones">
+      <button type="button" class="principal" @click="alternar">{{ textoBoton }}</button>
+      <button type="button" @click="reiniciar">Reiniciar</button>
+      <button type="button" @click="saltar">Saltar</button>
+    </div>
+
+    <p>Sesiones de trabajo completadas: <strong>{{ completadas }}</strong></p>
+
+    <form @submit.prevent="guardarAjustes" novalidate>
+      <fieldset>
+        <legend>Duración en minutos (1 a 180)</legend>
+        <label>Trabajo
+          <input type="number" min="1" max="180" v-model.number="borrador.trabajo">
+        </label>
+        <label>Descanso corto
+          <input type="number" min="1" max="180" v-model.number="borrador.corto">
+        </label>
+        <label>Descanso largo
+          <input type="number" min="1" max="180" v-model.number="borrador.largo">
+        </label>
+        <button type="submit">Guardar y reiniciar sesión</button>
+        <p role="status">{{ aviso }}</p>
+      </fieldset>
+    </form>
+  </main>
+
+  <script src="https://unpkg.com/vue@3.4.38/dist/vue.global.prod.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
